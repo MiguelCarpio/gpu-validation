@@ -4,3 +4,8 @@
     name: "{{ gpu_validation_vm_name }}"
     state: absent
     ca_cert: "{{ gpu_validation_ca_cert_path }}"
+
+- name: Remove the cached VM image
+  ansible.builtin.file:
+    path: "{{ gpu_validation_image_cache_dir }}/{{ gpu_validation_image_name }}.qcow2"
+    state: absent

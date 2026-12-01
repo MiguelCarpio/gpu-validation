@@ -63,12 +63,6 @@
     ca_cert: "{{ gpu_validation_ca_cert_path }}"
   when: not _gpu_validation_image_exists | bool
 
-- name: Remove the downloaded image after upload
-  ansible.builtin.file:
-    path: "{{ _gpu_validation_image_file }}"
-    state: absent
-  when: not _gpu_validation_image_exists | bool
-
 - name: Reset extra_specs_default for vGPU scheduling safe defaults
   ansible.builtin.set_fact:
     gpu_validation_extra_specs_default:
